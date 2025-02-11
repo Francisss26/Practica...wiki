@@ -1,16 +1,19 @@
 `#!/bin/bash
 
  Verifica si el script se ejecuta con privilegios de superusuario
+
 if [[ $EUID -ne 0 ]]; then
     echo "Este script debe ejecutarse como root." >&2
     exit 1
 fi
 
  Crear un archivo script.sh y otorgarle permisos de ejecución
+
 touch script.sh
 chmod +x script.sh
 
  Función para agregar un usuario
+
 agregar_usuario() {
     read -p "Ingrese el nombre del nuevo usuario: " usuario
     if id "$usuario" &>/dev/null; then
@@ -26,6 +29,7 @@ agregar_usuario() {
 }
 
  Función para eliminar un usuario
+
 remover_usuario() {
     read -p "Ingrese el nombre del usuario a eliminar: " usuario
     if ! id "$usuario" &>/dev/null; then
@@ -37,6 +41,7 @@ remover_usuario() {
 }
 
  Función para modificar un usuario
+
 modificar_usuario() {
     read -p "Ingrese el nombre del usuario a modificar: " usuario
     if ! id "$usuario" &>/dev/null; then
@@ -50,6 +55,7 @@ modificar_usuario() {
 }
 
  Menú de opciones
+
 echo "Seleccione una opción:"
 echo "1) Agregar usuario"
 echo "2) Remover usuario"
